@@ -84,7 +84,6 @@
   }
 }
 
-// Плашка цены — АБСОЛЮТНОЕ ПОЗИЦИОНИРОВАНИЕ поверх фото
 .price-tag {
   position: absolute;
   top: $space-sm;
@@ -101,5 +100,56 @@
 
   &__value {
     white-space: nowrap;
+  }
+}
+.card__actions {
+  margin-top: auto;
+  padding-top: $space-sm;
+}
+
+.card__compare-btn {
+  width: 100%;
+
+  &--active {
+    background-color: #16a34a;
+    border-color: #16a34a;
+    color: #fff;
+  }
+}
+
+.compare-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-sm;
+  margin-bottom: $space-md;
+  padding: $space-sm $space-md;
+  background-color: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-sm;
+
+  &__status {
+    margin: 0;
+    font-weight: 600;
+  }
+}
+
+.alert {
+  padding: $space-sm $space-md;
+  border-radius: $radius-sm;
+  margin-bottom: $space-md;
+  font-weight: 600;
+
+  &--warning {
+    background-color: #fef2f2;
+    border: 1px solid #ef4444;
+    color: #b91c1c;
+  }
+
+  &--success {
+    background-color: #f0fdf4;
+    border: 1px solid #22c55e;
+    color: #15803d;
   }
 }

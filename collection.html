@@ -24,54 +24,9 @@
   <main class="main">
     <section class="section">
       <h2 class="section__title">Сравнительная таблица</h2>
-      <p>В строках указаны характеристики, в столбцах — выбранные квартиры.</p>
+      <p>В строках указаны характеристики, в столбцах — выбранные в каталоге объекты (максимум 4).</p>
 
-      <table class="compare-table">
-        <caption class="compare-table__caption">Сравнение трёх объектов недвижимости</caption>
-        <thead>
-          <tr>
-            <th class="compare-table__cell compare-table__cell--head" scope="col" rowspan="2">Характеристика</th>
-            <th class="compare-table__cell compare-table__cell--head" scope="colgroup" colspan="3">Объекты недвижимости</th>
-          </tr>
-          <tr>
-            <th class="compare-table__cell compare-table__cell--head" scope="col">«Солнечная»</th>
-            <th class="compare-table__cell compare-table__cell--head" scope="col">«Речной берег»</th>
-            <th class="compare-table__cell compare-table__cell--head" scope="col">«Зелёный квартал»</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th class="compare-table__cell compare-table__cell--head" scope="row">Площадь</th>
-            <td class="compare-table__cell">58 м²</td>
-            <td class="compare-table__cell">42 м²</td>
-            <td class="compare-table__cell">76 м²</td>
-          </tr>
-          <tr>
-            <th class="compare-table__cell compare-table__cell--head" scope="row">Этаж</th>
-            <td class="compare-table__cell">5 из 12</td>
-            <td class="compare-table__cell">9 из 16</td>
-            <td class="compare-table__cell">3 из 10</td>
-          </tr>
-          <tr>
-            <th class="compare-table__cell compare-table__cell--head" scope="row">Цена</th>
-            <td class="compare-table__cell">8 400 000 ₽</td>
-            <td class="compare-table__cell">6 200 000 ₽</td>
-            <td class="compare-table__cell">10 900 000 ₽</td>
-          </tr>
-          <tr>
-            <th class="compare-table__cell compare-table__cell--head" scope="row">Комнаты</th>
-            <td class="compare-table__cell">2</td>
-            <td class="compare-table__cell">1</td>
-            <td class="compare-table__cell">3</td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr>
-            <th class="compare-table__cell compare-table__cell--foot" scope="row" colspan="2">Самая низкая цена</th>
-            <td class="compare-table__cell compare-table__cell--foot" colspan="2">«Речной берег» — 6 200 000 ₽</td>
-          </tr>
-        </tfoot>
-      </table>
+      <div id="compare-table-wrapper"></div>
     </section>
 
     <section class="section">
@@ -86,5 +41,7 @@
   </footer>
 
   <a class="mortgage-fab" href="checkout.html" aria-label="Перейти к ипотечному калькулятору">Ипотечный калькулятор</a>
+
+  <script src="js/main.js" defer></script>
 </body>
 </html>

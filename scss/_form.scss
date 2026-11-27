@@ -130,3 +130,27 @@
     cursor: pointer;
   }
 }
+.applications-list {
+  display: grid;
+  gap: $space-md;
+}
+
+.request-card {
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-sm;
+  }
+
+  &__status {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    border-radius: $radius-sm;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background-color: #fef3c7;
+    color: #92400e;
+  }
+}
