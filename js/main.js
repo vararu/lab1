@@ -40,11 +40,12 @@ class Property {
     const mediaDiv = document.createElement("div");
     mediaDiv.className = "card__media";
     
-    // --- 1. Добавляем картинку (чтобы блок не был пустым) ---
     const img = document.createElement("img");
     img.className = "card__image";
-    img.src = "https://placehold.co/400x300/e5e7eb/1f2937?text=Тут картинка"; 
-    img.alt = `Фото объекта: ${this.type}`;
+    
+    img.src = `images/${this.id}.jpg`; 
+    
+    img.alt = `Фото объекта: ${this.type} по адресу ${this.address}`;
     mediaDiv.append(img);
 
     const priceTag = document.createElement("span");
