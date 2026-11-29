@@ -1,6 +1,5 @@
 "use strict";
 
-// Ключи для Web Storage (localStorage)
 const STORAGE_KEYS = {
   COMPARE: "realty_compare_list",
   REQUESTS: "realty_mortgage_requests"

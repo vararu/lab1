@@ -1,25 +1,23 @@
 {
   "name": "lab1-main",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-    "scripts": {
-    "build:css": "sass scss/style.scss css/style.css",
-    "watch:css": "sass --watch scss/style.scss:css/style.css"
+  "description": "Веб-приложение для агентства недвижимости (ЛР №6 — Vite, Fetch API, ES Modules)",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "server": "json-server --watch db.json --port 3000"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/vararu/lab1.git"
   },
-  "keywords": [],
-  "author": "",
+  "author": "Вагапов Р.Р.",
   "license": "ISC",
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/vararu/lab1/issues"
-  },
-  "homepage": "https://github.com/vararu/lab1#readme",
   "devDependencies": {
-    "sass": "^1.107.1"
+    "json-server": "^0.17.4",
+    "sass": "^1.108.2",
+    "vite": "^5.4.21"
   }
 }
