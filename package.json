@@ -1,13 +1,12 @@
 {
   "name": "lab1-main",
   "version": "1.0.0",
-  "description": "Веб-приложение для агентства недвижимости (ЛР №6 — Vite, Fetch API, ES Modules)",
+  "description": "Веб-приложение для агентства недвижимости (ЛР №7 — Vue 3, SFC, Props, Slots, Vite)",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview",
-    "server": "json-server --watch db.json --port 3000"
+    "preview": "vite preview"
   },
   "repository": {
     "type": "git",
@@ -15,9 +14,12 @@
   },
   "author": "Вагапов Р.Р.",
   "license": "ISC",
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
   "devDependencies": {
-    "json-server": "^0.17.4",
-    "sass": "^1.108.2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "sass": "^1.83.4",
     "vite": "^5.4.21"
   }
 }
