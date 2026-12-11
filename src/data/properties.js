@@ -1,6 +1,7 @@
 export const propertiesData = [
   {
     id: 1,
+    type: "apartment",
     title: "Квартира «Солнечная»",
     address: "ул. Солнечная, д. 12",
     area: 58,
@@ -11,6 +12,7 @@ export const propertiesData = [
   },
   {
     id: 2,
+    type: "apartment",
     title: "Квартира «Речной берег»",
     address: "наб. Речная, д. 5",
     area: 42,
@@ -21,6 +23,7 @@ export const propertiesData = [
   },
   {
     id: 3,
+    type: "apartment",
     title: "Квартира «Зелёный квартал»",
     address: "ул. Зелёная, д. 8",
     area: 76,
@@ -31,6 +34,7 @@ export const propertiesData = [
   },
   {
     id: 4,
+    type: "house",
     title: "Дом «Лесной»",
     address: "пос. Лесной, д. 1",
     area: 120,
@@ -41,6 +45,7 @@ export const propertiesData = [
   },
   {
     id: 5,
+    type: "apartment",
     title: "Квартира «Центральная»",
     address: "ул. Центральная, д. 22",
     area: 65,
@@ -51,6 +56,7 @@ export const propertiesData = [
   },
   {
     id: 6,
+    type: "apartment",
     title: "Квартира «Молодёжная»",
     address: "ул. Молодежная, д. 14",
     area: 33,
@@ -61,6 +67,7 @@ export const propertiesData = [
   },
   {
     id: 7,
+    type: "house",
     title: "Дом «Ромашка»",
     address: "Коттеджный пос. Ромашка",
     area: 200,
@@ -71,6 +78,7 @@ export const propertiesData = [
   },
   {
     id: 8,
+    type: "apartment",
     title: "Квартира «Ленинский»",
     address: "Ленинский пр-т, д. 100",
     area: 85,
@@ -81,6 +89,7 @@ export const propertiesData = [
   },
   {
     id: 9,
+    type: "apartment",
     title: "Квартира «Садовая»",
     address: "ул. Садовая, д. 3",
     area: 48,
@@ -91,6 +100,7 @@ export const propertiesData = [
   },
   {
     id: 10,
+    type: "apartment",
     title: "Квартира «Парковая»",
     address: "ул. Парковая, д. 7",
     area: 92,
@@ -101,6 +111,7 @@ export const propertiesData = [
   },
   {
     id: 11,
+    type: "house",
     title: "Дом «Ольгино»",
     address: "дер. Ольгино, д. 9",
     area: 150,
@@ -111,6 +122,7 @@ export const propertiesData = [
   },
   {
     id: 12,
+    type: "apartment",
     title: "Квартира «Строителей»",
     address: "ул. Строителей, д. 15",
     area: 54,
@@ -121,6 +133,7 @@ export const propertiesData = [
   },
   {
     id: 13,
+    type: "apartment",
     title: "Квартира «Космонавтов»",
     address: "ул. Космонавтов, д. 4",
     area: 61,
@@ -131,6 +144,7 @@ export const propertiesData = [
   },
   {
     id: 14,
+    type: "apartment",
     title: "Квартира «Северная»",
     address: "ул. Северная, д. 11",
     area: 38,
@@ -141,6 +155,7 @@ export const propertiesData = [
   },
   {
     id: 15,
+    type: "house",
     title: "Дом «Солнечный берег»",
     address: "пос. Солнечный, д. 2",
     area: 180,

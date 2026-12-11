@@ -6,18 +6,24 @@ defineProps({
   },
   subtitle: {
     type: String,
-    default: "Найдите квартиру для жизни и инвестиций"
+    default: "Найдите квартиру или дом для жизни и инвестиций"
+  },
+  compareCount: {
+    type: Number,
+    default: 0
   },
   navItems: {
     type: Array,
     default: () => [
       { label: "Главная", href: "#hero" },
       { label: "Каталог объектов", href: "#catalog" },
-      { label: "Наши услуги", href: "#services" },
-      { label: "Как начать", href: "#steps" }
+      { label: "Сравнение", href: "#compare" },
+      { label: "Ипотечный калькулятор", href: "#mortgage" }
     ]
   }
 });
+
+const emit = defineEmits(["open-compare"]);
 </script>
 
 <template>
@@ -31,6 +37,15 @@ defineProps({
       <ul class="nav__list">
         <li v-for="item in navItems" :key="item.href" class="nav__item">
           <a class="nav__link" :href="item.href">{{ item.label }}</a>
+        </li>
+        <li class="nav__item">
+          <button
+            type="button"
+            class="nav__compare-btn"
+            @click="emit('open-compare')"
+          >
+            В сравнении: {{ compareCount }}
+          </button>
         </li>
       </ul>
     </nav>
@@ -99,6 +114,7 @@ defineProps({
     padding: 0;
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: $space-xs;
   }
@@ -119,6 +135,25 @@ defineProps({
       background-color: $color-primary;
       color: #fff;
       text-decoration: none;
+    }
+  }
+
+  &__compare-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: $space-sm $space-md;
+    border: 1px solid $color-primary;
+    border-radius: $radius-sm;
+    background-color: #eff6ff;
+    color: $color-primary-dark;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background-color $transition-fast, color $transition-fast;
+
+    &:hover {
+      background-color: $color-primary;
+      color: #fff;
     }
   }
 }

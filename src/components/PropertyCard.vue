@@ -3,6 +3,14 @@ import { computed } from "vue";
 import BaseBadge from "./BaseBadge.vue";
 
 const props = defineProps({
+  id: {
+    type: Number,
+    required: true
+  },
+  type: {
+    type: String,
+    default: "apartment"
+  },
   title: {
     type: String,
     required: true
@@ -30,7 +38,21 @@ const props = defineProps({
   imageUrl: {
     type: String,
     default: "/images/1.jpg"
+  },
+  isCompared: {
+    type: Boolean,
+    default: false
+  },
+  isMortgageSelected: {
+    type: Boolean,
+    default: false
   }
+});
+
+const emit = defineEmits(["toggle-compare", "select-for-mortgage"]);
+
+const typeLabel = computed(() => {
+  return props.type === "house" ? "Дом" : "Квартира";
 });
 
 const formattedPrice = computed(() => {
@@ -47,7 +69,10 @@ const pricePerSquareMeter = computed(() => {
 <template>
   <article
     class="property-card"
-    :class="{ 'property-card_verified': isVerified }"
+    :class="{
+      'property-card_verified': isVerified,
+      'property-card_compared': isCompared
+    }"
   >
     <div class="property-card__media">
       <img
@@ -64,6 +89,7 @@ const pricePerSquareMeter = computed(() => {
       <BaseBadge :variant="isVerified ? 'verified' : 'neutral'">
         {{ isVerified ? "✓ Объект проверен" : "Стандартная проверка" }}
       </BaseBadge>
+      <BaseBadge variant="neutral">{{ typeLabel }}</BaseBadge>
     </div>
 
     <h3 class="property-card__title">{{ title }} — {{ address }}</h3>
@@ -73,6 +99,26 @@ const pricePerSquareMeter = computed(() => {
       <li>Этаж / этажность: {{ floor }}</li>
       <li>Цена за м²: <strong>{{ pricePerSquareMeter }}</strong></li>
     </ul>
+
+    <div class="property-card__actions">
+      <button
+        type="button"
+        class="property-card__btn"
+        :class="{ 'property-card__btn_active': isCompared }"
+        @click="emit('toggle-compare', id)"
+      >
+        {{ isCompared ? "✓ В сравнении" : "Сравнить" }}
+      </button>
+
+      <button
+        type="button"
+        class="property-card__btn property-card__btn_secondary"
+        :class="{ 'property-card__btn_selected': isMortgageSelected }"
+        @click="emit('select-for-mortgage', id)"
+      >
+        {{ isMortgageSelected ? "Выбран для ипотеки" : "В ипотеку" }}
+      </button>
+    </div>
   </article>
 </template>
 
@@ -101,6 +147,10 @@ const pricePerSquareMeter = computed(() => {
     background-color: #fafffc;
   }
 
+  &_compared {
+    box-shadow: 0 0 0 2px $color-primary, $shadow-md;
+  }
+
   &__media {
     position: relative;
     overflow: hidden;
@@ -127,8 +177,10 @@ const pricePerSquareMeter = computed(() => {
 
   &__top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: space-between;
+    gap: $space-xs;
   }
 
   &__title {
@@ -145,6 +197,7 @@ const pricePerSquareMeter = computed(() => {
     display: flex;
     flex-direction: column;
     gap: $space-xs;
+    flex-grow: 1;
 
     li {
       padding-left: $space-md;
@@ -157,6 +210,61 @@ const pricePerSquareMeter = computed(() => {
         left: 0;
         color: $color-primary;
         font-weight: 700;
+      }
+    }
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: $space-sm;
+    margin-top: $space-xs;
+    padding-top: $space-sm;
+    border-top: 1px solid $color-border;
+  }
+
+  &__btn {
+    padding: $space-sm $space-sm;
+    border: 1px solid $color-primary;
+    border-radius: $radius-sm;
+    background-color: $color-surface;
+    color: $color-primary;
+    font-size: 0.88rem;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color $transition-fast, color $transition-fast, border-color $transition-fast;
+
+    &:hover {
+      background-color: $color-primary;
+      color: #fff;
+    }
+
+    &_active {
+      background-color: $color-primary;
+      color: #fff;
+    }
+
+    &_secondary {
+      border-color: $color-border;
+      background-color: $color-bg;
+      color: $color-text;
+
+      &:hover {
+        background-color: #e5e7eb;
+        border-color: #d1d5db;
+        color: $color-text;
+      }
+    }
+
+    &_selected {
+      border-color: #16a34a;
+      background-color: #dcfce7;
+      color: #15803d;
+
+      &:hover {
+        background-color: #bbf7d0;
+        color: #15803d;
       }
     }
   }
