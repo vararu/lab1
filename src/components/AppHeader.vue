@@ -1,4 +1,8 @@
 <script setup>
+import { storeToRefs } from "pinia";
+import { RouterLink } from "vue-router";
+import { useCompareStore } from "@/stores/collection";
+
 defineProps({
   title: {
     type: String,
@@ -6,46 +10,44 @@ defineProps({
   },
   subtitle: {
     type: String,
-    default: "Найдите квартиру или дом для жизни и инвестиций"
-  },
-  compareCount: {
-    type: Number,
-    default: 0
-  },
-  navItems: {
-    type: Array,
-    default: () => [
-      { label: "Главная", href: "#hero" },
-      { label: "Каталог объектов", href: "#catalog" },
-      { label: "Сравнение", href: "#compare" },
-      { label: "Ипотечный калькулятор", href: "#mortgage" }
-    ]
+    default: "Квартиры и загородные дома — подбор, сравнение и ипотека"
   }
 });
 
-const emit = defineEmits(["open-compare"]);
+const compareStore = useCompareStore();
+const { compareCount } = storeToRefs(compareStore);
 </script>
 
 <template>
   <header class="header">
     <div>
-      <h1 class="header__title">{{ title }}</h1>
+      <RouterLink :to="{ name: 'home' }" class="header__brand">
+        <h1 class="header__title">{{ title }}</h1>
+      </RouterLink>
       <p class="header__subtitle">{{ subtitle }}</p>
     </div>
 
     <nav class="nav header__nav" aria-label="Основная навигация">
       <ul class="nav__list">
-        <li v-for="item in navItems" :key="item.href" class="nav__item">
-          <a class="nav__link" :href="item.href">{{ item.label }}</a>
+        <li class="nav__item">
+          <RouterLink :to="{ name: 'home' }" class="nav__link" exact-active-class="nav__link_active">
+            Главная
+          </RouterLink>
         </li>
         <li class="nav__item">
-          <button
-            type="button"
-            class="nav__compare-btn"
-            @click="emit('open-compare')"
-          >
-            В сравнении: {{ compareCount }}
-          </button>
+          <RouterLink :to="{ name: 'catalog' }" class="nav__link" active-class="nav__link_active">
+            Каталог
+          </RouterLink>
+        </li>
+        <li class="nav__item">
+          <RouterLink :to="{ name: 'collection' }" class="nav__link" active-class="nav__link_active">
+            Сравнение ({{ compareCount }})
+          </RouterLink>
+        </li>
+        <li class="nav__item">
+          <RouterLink :to="{ name: 'checkout' }" class="nav__link nav__link_cta" active-class="nav__link_active">
+            Ипотека и заявка
+          </RouterLink>
         </li>
       </ul>
     </nav>
@@ -67,6 +69,15 @@ const emit = defineEmits(["open-compare"]);
   align-items: center;
   gap: $space-sm;
 
+  &__brand {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: none;
+    }
+  }
+
   &__title {
     margin: 0;
     font-size: 1.5rem;
@@ -83,7 +94,7 @@ const emit = defineEmits(["open-compare"]);
   &__nav {
     width: 100%;
     max-width: $container-max;
-    margin-top: $space-md;
+    margin-top: $space-sm;
   }
 
   @media (min-width: $bp-tablet) {
@@ -124,36 +135,37 @@ const emit = defineEmits(["open-compare"]);
   }
 
   &__link {
-    display: inline-block;
+    display: inline-flex;
+    align-items: center;
     padding: $space-sm $space-md;
     border-radius: $radius-sm;
     color: $color-text;
     font-weight: 500;
-    transition: background-color $transition-base, color $transition-base;
-
-    &:hover {
-      background-color: $color-primary;
-      color: #fff;
-      text-decoration: none;
-    }
-  }
-
-  &__compare-btn {
-    display: inline-flex;
-    align-items: center;
-    padding: $space-sm $space-md;
-    border: 1px solid $color-primary;
-    border-radius: $radius-sm;
-    background-color: #eff6ff;
-    color: $color-primary-dark;
-    font-weight: 600;
-    font-size: 0.95rem;
-    cursor: pointer;
+    text-decoration: none;
     transition: background-color $transition-fast, color $transition-fast;
 
     &:hover {
+      background-color: $color-bg;
+      color: $color-primary;
+      text-decoration: none;
+    }
+
+    &_active {
       background-color: $color-primary;
       color: #fff;
+      font-weight: 600;
+
+      &:hover {
+        background-color: $color-primary-dark;
+        color: #fff;
+      }
+    }
+
+    &_cta {
+      border: 1px solid $color-primary;
+      background-color: #eff6ff;
+      color: $color-primary-dark;
+      font-weight: 600;
     }
   }
 }

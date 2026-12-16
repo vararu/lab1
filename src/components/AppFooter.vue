@@ -1,8 +1,10 @@
 <script setup>
+import { RouterLink } from "vue-router";
+
 defineProps({
   disclaimer: {
     type: String,
-    default: "Учебный проект на Vue 3. Все объекты и цены приведены в демонстрационных целях."
+    default: "Учебный проект на Vue 3, Vue Router и Pinia (ЛР №9, Вариант 5)."
   },
   contacts: {
     type: String,
@@ -13,6 +15,12 @@ defineProps({
 
 <template>
   <footer class="footer">
+    <div class="footer__links">
+      <RouterLink :to="{ name: 'home' }">Главная</RouterLink>
+      <RouterLink :to="{ name: 'catalog' }">Каталог</RouterLink>
+      <RouterLink :to="{ name: 'collection' }">Сравнение</RouterLink>
+      <RouterLink :to="{ name: 'checkout' }">Ипотека</RouterLink>
+    </div>
     <p>{{ disclaimer }}</p>
     <p>{{ contacts }}</p>
   </footer>
@@ -32,6 +40,24 @@ defineProps({
   flex-direction: column;
   gap: $space-xs;
   align-items: center;
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: $space-md;
+    margin-bottom: $space-xs;
+
+    a {
+      color: #93c5fd;
+      text-decoration: none;
+
+      &:hover {
+        color: #fff;
+        text-decoration: underline;
+      }
+    }
+  }
 
   p {
     margin: 0;

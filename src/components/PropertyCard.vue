@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from "vue";
+import { RouterLink } from "vue-router";
 import BaseBadge from "./BaseBadge.vue";
 
 const props = defineProps({
@@ -75,11 +76,13 @@ const pricePerSquareMeter = computed(() => {
     }"
   >
     <div class="property-card__media">
-      <img
-        class="property-card__image"
-        :src="imageUrl"
-        :alt="`Фото объекта: ${title} по адресу ${address}`"
-      />
+      <RouterLink :to="{ name: 'detail', params: { id: id } }">
+        <img
+          class="property-card__image"
+          :src="imageUrl"
+          :alt="`Фото объекта: ${title} по адресу ${address}`"
+        />
+      </RouterLink>
       <div class="property-card__price-badge">
         <BaseBadge variant="primary">{{ formattedPrice }}</BaseBadge>
       </div>
@@ -92,7 +95,11 @@ const pricePerSquareMeter = computed(() => {
       <BaseBadge variant="neutral">{{ typeLabel }}</BaseBadge>
     </div>
 
-    <h3 class="property-card__title">{{ title }} — {{ address }}</h3>
+    <h3 class="property-card__title">
+      <RouterLink :to="{ name: 'detail', params: { id: id } }" class="property-card__title-link">
+        {{ title }} — {{ address }}
+      </RouterLink>
+    </h3>
 
     <ul class="property-card__list">
       <li>Площадь: {{ area }} м²</li>
@@ -116,9 +123,13 @@ const pricePerSquareMeter = computed(() => {
         :class="{ 'property-card__btn_selected': isMortgageSelected }"
         @click="emit('select-for-mortgage', id)"
       >
-        {{ isMortgageSelected ? "Выбран для ипотеки" : "В ипотеку" }}
+        {{ isMortgageSelected ? "✓ В ипотеке" : "В ипотеку" }}
       </button>
     </div>
+
+    <RouterLink :to="{ name: 'detail', params: { id: id } }" class="property-card__detail-link">
+      Подробнее об объекте →
+    </RouterLink>
   </article>
 </template>
 
@@ -190,6 +201,16 @@ const pricePerSquareMeter = computed(() => {
     color: $color-text;
   }
 
+  &__title-link {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: $color-primary;
+      text-decoration: underline;
+    }
+  }
+
   &__list {
     list-style: none;
     margin: 0;
@@ -224,7 +245,7 @@ const pricePerSquareMeter = computed(() => {
   }
 
   &__btn {
-    padding: $space-sm $space-sm;
+    padding: $space-sm;
     border: 1px solid $color-primary;
     border-radius: $radius-sm;
     background-color: $color-surface;
@@ -267,6 +288,14 @@ const pricePerSquareMeter = computed(() => {
         color: #15803d;
       }
     }
+  }
+
+  &__detail-link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $color-primary;
+    text-align: center;
+    padding-top: 2px;
   }
 }
 </style>

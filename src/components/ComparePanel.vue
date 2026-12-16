@@ -1,20 +1,12 @@
 <script setup>
-defineProps({
-  items: {
-    type: Array,
-    required: true
-  },
-  averagePricePerSqm: {
-    type: Number,
-    required: true
-  },
-  totalComparePrice: {
-    type: Number,
-    required: true
-  }
-});
+import { storeToRefs } from "pinia";
+import { RouterLink } from "vue-router";
+import { useCompareStore } from "@/stores/collection";
 
-const emit = defineEmits(["remove-compare", "clear-compare", "select-for-mortgage"]);
+const emit = defineEmits(["select-for-mortgage"]);
+
+const compareStore = useCompareStore();
+const { comparedItems, compareCount, averagePricePerSqm, totalComparePrice } = storeToRefs(compareStore);
 
 const formatCurrency = (val) => `${Math.round(Number(val)).toLocaleString("ru-RU")} ₽`;
 const getPricePerSqm = (item) => {
@@ -25,14 +17,14 @@ const getPricePerSqm = (item) => {
 
 <template>
   <div class="compare-panel">
-    <div v-if="items.length > 0" class="compare-panel__content">
+    <div v-if="comparedItems.length > 0" class="compare-panel__content">
       <div class="compare-panel__summary">
         <div class="compare-panel__stat">
-          <span class="compare-panel__stat-label">Объектов в сравнении</span>
-          <strong class="compare-panel__stat-value">{{ items.length }}</strong>
+          <span class="compare-panel__stat-label">Объектов в сравнении (макс. 4)</span>
+          <strong class="compare-panel__stat-value">{{ compareCount }}</strong>
         </div>
         <div class="compare-panel__stat">
-          <span class="compare-panel__stat-label">Средняя цена за 1 м² (по выбранным)</span>
+          <span class="compare-panel__stat-label">Средняя цена за 1 м²</span>
           <strong class="compare-panel__stat-value compare-panel__stat-value_highlight">
             {{ formatCurrency(averagePricePerSqm) }}/м²
           </strong>
@@ -44,7 +36,7 @@ const getPricePerSqm = (item) => {
         <button
           type="button"
           class="compare-panel__clear-btn"
-          @click="emit('clear-compare')"
+          @click="compareStore.clearCompare()"
         >
           Очистить сравнение
         </button>
@@ -66,8 +58,12 @@ const getPricePerSqm = (item) => {
             </tr>
           </thead>
           <tbody>
-            <tr v-for="item in items" :key="item.id">
-              <td><strong>{{ item.title }}</strong></td>
+            <tr v-for="item in comparedItems" :key="item.id">
+              <td>
+                <RouterLink :to="{ name: 'detail', params: { id: item.id } }">
+                  <strong>{{ item.title }}</strong>
+                </RouterLink>
+              </td>
               <td>{{ item.type === "house" ? "Дом" : "Квартира" }}</td>
               <td>{{ item.address }}</td>
               <td>{{ item.area }} м²</td>
@@ -86,7 +82,7 @@ const getPricePerSqm = (item) => {
                 <button
                   type="button"
                   class="compare-table__btn compare-table__btn_danger"
-                  @click="emit('remove-compare', item.id)"
+                  @click="compareStore.removeCompare(item.id)"
                 >
                   Убрать
                 </button>
@@ -99,7 +95,9 @@ const getPricePerSqm = (item) => {
 
     <div v-else class="compare-panel__empty">
       <p>
-        Таблица сравнения пока пуста. Нажмите кнопку <strong>«Сравнить»</strong> на карточках в каталоге, чтобы сопоставить характеристики и рассчитать среднюю стоимость за 1 м².
+        Список сравнения пока пуст. Перейдите в
+        <RouterLink :to="{ name: 'catalog' }">каталог</RouterLink>
+        и добавьте до 4 объектов, чтобы сравнить цену за м² и выбрать объект для ипотеки.
       </p>
     </div>
   </div>

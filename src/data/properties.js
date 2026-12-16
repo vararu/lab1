@@ -8,7 +8,10 @@ export const propertiesData = [
     floor: 5,
     price: 8400000,
     isVerified: true,
-    imageUrl: "/images/1.jpg"
+    imageUrl: "/images/1.jpg",
+    gallery: ["/images/1.jpg", "/images/solnechnaya.jpg", "/images/solnechnaya-2.jpg", "/images/solnechnaya-3.jpg"],
+    description: "Светлая двухкомнатная квартира с панорамными окнами, продуманной планировкой и готовым ремонтом в современном жилом квартале.",
+    features: ["Площадь кухни: 14 м²", "Лоджия застеклена", "Подземный паркинг", "Рядом школа и парк"]
   },
   {
     id: 2,
@@ -19,7 +22,10 @@ export const propertiesData = [
     floor: 9,
     price: 6200000,
     isVerified: true,
-    imageUrl: "/images/2.jpg"
+    imageUrl: "/images/2.jpg",
+    gallery: ["/images/2.jpg", "/images/rechnoy-bereg.jpg", "/images/solnechnaya-4.jpg"],
+    description: "Видовая квартира на 9-м этаже с видом на набережную, консьерж-сервисом и благоустроенной придомовой территорией.",
+    features: ["Вид на реку", "Высокие потолки 2.9 м", "Закрытый двор", "5 минут до остановки"]
   },
   {
     id: 3,
@@ -30,7 +36,10 @@ export const propertiesData = [
     floor: 3,
     price: 10900000,
     isVerified: false,
-    imageUrl: "/images/3.jpg"
+    imageUrl: "/images/3.jpg",
+    gallery: ["/images/3.jpg", "/images/zeleny-kvartal.jpg", "/images/solnechnaya-5.jpg"],
+    description: "Просторная трёхкомнатная квартира для семьи в тихом зелёном районе с развитой социальной инфраструктурой.",
+    features: ["3 изолированные комнаты", "2 санузла", "Кладовая в подвале", "Детская площадка во дворе"]
   },
   {
     id: 4,
@@ -41,7 +50,10 @@ export const propertiesData = [
     floor: 2,
     price: 15000000,
     isVerified: true,
-    imageUrl: "/images/4.jpg"
+    imageUrl: "/images/4.jpg",
+    gallery: ["/images/4.jpg", "/images/11.jpg", "/images/15.jpg"],
+    description: "Двухэтажный загородный дом рядом с хвойным лесом, оборудованной террасой и участком правильной формы.",
+    features: ["Участок 8 соток", "Газовое отопление", "Крытая терраса", "Скважина и септик"]
   },
   {
     id: 5,
@@ -52,7 +64,10 @@ export const propertiesData = [
     floor: 7,
     price: 9500000,
     isVerified: false,
-    imageUrl: "/images/5.jpg"
+    imageUrl: "/images/5.jpg",
+    gallery: ["/images/5.jpg", "/images/solnechnaya-2.jpg"],
+    description: "Квартира в деловом центре с удобной транспортной доступностью, магазинами, кафе и бизнес-центрами в шаговой доступности.",
+    features: ["Центральный район", "Кондиционер", "Охраняемый подъезд", "Развитая инфраструктура"]
   },
   {
     id: 6,
@@ -63,7 +78,10 @@ export const propertiesData = [
     floor: 2,
     price: 4500000,
     isVerified: true,
-    imageUrl: "/images/6.jpg"
+    imageUrl: "/images/6.jpg",
+    gallery: ["/images/6.jpg", "/images/solnechnaya-3.jpg"],
+    description: "Компактная и функциональная студия / однокомнатная квартира — отличный вариант для первого жилья или сдачи в аренду.",
+    features: ["Низкие коммунальные платежи", "Свежий косметический ремонт", "Близость к вузам и метро"]
   },
   {
     id: 7,
@@ -74,7 +92,10 @@ export const propertiesData = [
     floor: 3,
     price: 25000000,
     isVerified: true,
-    imageUrl: "/images/7.jpg"
+    imageUrl: "/images/7.jpg",
+    gallery: ["/images/7.jpg", "/images/15.jpg", "/images/4.jpg"],
+    description: "Просторный коттедж в охраняемом посёлке с панорамным остеклением, гаражом на два автомобиля и зоной барбекю.",
+    features: ["Гараж на 2 авто", "Участок 12 соток", "Сауна / зона отдыха", "Круглосуточная охрана"]
   },
   {
     id: 8,
@@ -85,7 +106,10 @@ export const propertiesData = [
     floor: 12,
     price: 12000000,
     isVerified: false,
-    imageUrl: "/images/8.jpg"
+    imageUrl: "/images/8.jpg",
+    gallery: ["/images/8.jpg", "/images/solnechnaya-4.jpg"],
+    description: "Большая квартира на 12-м этаже с панорамой проспекта, двумя балконами и удобной планировкой для большой семьи.",
+    features: ["12 этаж, два лифта", "Гардеробная комната", "Окна на две стороны"]
   },
   {
     id: 9,
@@ -96,7 +120,10 @@ export const propertiesData = [
     floor: 4,
     price: 7000000,
     isVerified: true,
-    imageUrl: "/images/9.jpg"
+    imageUrl: "/images/9.jpg",
+    gallery: ["/images/9.jpg", "/images/solnechnaya-5.jpg"],
+    description: "Уютная квартира в обжитом квартале с зелёными дворами, тихими соседями и удобным выездом на основные магистрали.",
+    features: ["4 этаж", "Балкон", "Чистая юридическая история"]
   },
   {
     id: 10,
@@ -107,7 +134,10 @@ export const propertiesData = [
     floor: 10,
     price: 13500000,
     isVerified: false,
-    imageUrl: "/images/10.jpg"
+    imageUrl: "/images/10.jpg",
+    gallery: ["/images/10.jpg", "/images/solnechnaya.jpg"],
+    description: "Квартира повышенной комфортности у городского парка с просторной гостиной-кухней и отличной инсоляцией.",
+    features: ["Рядом большой парк", "Кухня-гостиная 24 м²", "2 лоджии"]
   },
   {
     id: 11,
@@ -118,7 +148,10 @@ export const propertiesData = [
     floor: 2,
     price: 18500000,
     isVerified: true,
-    imageUrl: "/images/11.jpg"
+    imageUrl: "/images/11.jpg",
+    gallery: ["/images/11.jpg", "/images/4.jpg"],
+    description: "Современный двухэтажный дом для круглогодичного проживания с тёплым полом, просторной верандой и ухоженным садом.",
+    features: ["Тёплые полы на 1 этаже", "Участок 10 соток", "Асфальтированный подъезд"]
   },
   {
     id: 12,
@@ -129,7 +162,10 @@ export const propertiesData = [
     floor: 1,
     price: 8000000,
     isVerified: false,
-    imageUrl: "/images/12.jpg"
+    imageUrl: "/images/12.jpg",
+    gallery: ["/images/12.jpg", "/images/solnechnaya-2.jpg"],
+    description: "Квартира на первом этаже с отдельным входом/удобным доступом — подходит как для проживания, так и под офис/студию.",
+    features: ["1 этаж", "Удобный подъезд", "Развитый район"]
   },
   {
     id: 13,
@@ -140,7 +176,10 @@ export const propertiesData = [
     floor: 8,
     price: 9100000,
     isVerified: true,
-    imageUrl: "/images/13.jpg"
+    imageUrl: "/images/13.jpg",
+    gallery: ["/images/13.jpg", "/images/solnechnaya-3.jpg"],
+    description: "Светлая квартира на 8-м этаже с качественной отделкой, встроенной кухней и удобным расположением.",
+    features: ["8 этаж", "Встроенная техника", "Рядом торговый центр"]
   },
   {
     id: 14,
@@ -151,7 +190,10 @@ export const propertiesData = [
     floor: 6,
     price: 5500000,
     isVerified: false,
-    imageUrl: "/images/14.jpg"
+    imageUrl: "/images/14.jpg",
+    gallery: ["/images/14.jpg", "/images/solnechnaya-4.jpg"],
+    description: "Аккуратная однокомнатная квартира на 6-м этаже с тёплой лоджией и видом во двор.",
+    features: ["6 этаж", "Тёплая лоджия", "Спокойный район"]
   },
   {
     id: 15,
@@ -162,6 +204,9 @@ export const propertiesData = [
     floor: 2,
     price: 21000000,
     isVerified: true,
-    imageUrl: "/images/15.jpg"
+    imageUrl: "/images/15.jpg",
+    gallery: ["/images/15.jpg", "/images/7.jpg", "/images/4.jpg"],
+    description: "Элегантный загородный дом с просторными спальнями, панорамными окнами и благоустроенным участком.",
+    features: ["Участок 9 соток", "Панорамные окна", "Готов к заселению"]
   }
 ];

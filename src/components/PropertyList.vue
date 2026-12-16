@@ -1,22 +1,19 @@
 <script setup>
+import { storeToRefs } from "pinia";
+import { useCompareStore } from "@/stores/collection";
 import PropertyCard from "./PropertyCard.vue";
 
 defineProps({
   items: {
     type: Array,
     required: true
-  },
-  compareIds: {
-    type: Array,
-    default: () => []
-  },
-  selectedMortgageId: {
-    type: Number,
-    default: null
   }
 });
 
-const emit = defineEmits(["toggle-compare", "select-for-mortgage", "reset-filters"]);
+const emit = defineEmits(["select-for-mortgage", "reset-filters"]);
+
+const compareStore = useCompareStore();
+const { compareIds, selectedMortgageId } = storeToRefs(compareStore);
 </script>
 
 <template>
@@ -35,7 +32,7 @@ const emit = defineEmits(["toggle-compare", "select-for-mortgage", "reset-filter
       :image-url="item.imageUrl"
       :is-compared="compareIds.includes(item.id)"
       :is-mortgage-selected="selectedMortgageId === item.id"
-      @toggle-compare="(id) => emit('toggle-compare', id)"
+      @toggle-compare="(id) => compareStore.toggleCompare(id)"
       @select-for-mortgage="(id) => emit('select-for-mortgage', id)"
     />
   </div>

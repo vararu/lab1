@@ -1,12 +1,12 @@
 <script setup>
 import { reactive, computed, ref, watch } from "vue";
+import { useRouter } from "vue-router";
+import { storeToRefs } from "pinia";
+import { useCompareStore } from "@/stores/collection";
 
-const props = defineProps({
-  selectedProperty: {
-    type: Object,
-    default: null
-  }
-});
+const router = useRouter();
+const compareStore = useCompareStore();
+const { selectedMortgageProperty, submittedApplications } = storeToRefs(compareStore);
 
 const form = reactive({
   clientName: "",
@@ -27,16 +27,15 @@ const errors = reactive({
   interestRate: ""
 });
 
-const submittedData = ref(null);
+const redirectAfterSubmit = ref(true);
 
 watch(
-  () => props.selectedProperty,
+  selectedMortgageProperty,
   (newProp) => {
     if (newProp) {
       form.propertyTitle = `${newProp.title} (${newProp.address})`;
       form.propertyPrice = newProp.price;
       form.downPayment = Math.round(newProp.price * 0.2);
-      submittedData.value = null;
     }
   },
   { immediate: true }
@@ -62,8 +61,7 @@ const monthlyPayment = computed(() => {
 
   const monthlyRate = annualRate / 12 / 100;
   const factor = Math.pow(1 + monthlyRate, months);
-  const payment = (principal * (monthlyRate * factor)) / (factor - 1);
-  return Math.round(payment);
+  return Math.round((principal * (monthlyRate * factor)) / (factor - 1));
 });
 
 const totalOverpayment = computed(() => {
@@ -75,7 +73,6 @@ const totalOverpayment = computed(() => {
 
 const validateForm = () => {
   let isValid = true;
-
   errors.clientName = "";
   errors.phone = "";
   errors.propertyPrice = "";
@@ -83,7 +80,7 @@ const validateForm = () => {
   errors.termYears = "";
   errors.interestRate = "";
 
-  if (!form.clientName || form.clientName.length < 2) {
+  if (!form.clientName || form.clientName.trim().length < 2) {
     errors.clientName = "Укажите имя (минимум 2 символа).";
     isValid = false;
   }
@@ -121,140 +118,130 @@ const validateForm = () => {
 };
 
 const onSubmit = () => {
-  if (!validateForm()) {
-    submittedData.value = null;
-    return;
-  }
+  if (!validateForm()) return;
 
-  submittedData.value = {
-    clientName: form.clientName,
-    phone: form.phone,
+  compareStore.submitApplication({
+    clientName: form.clientName.trim(),
+    phone: form.phone.trim(),
     propertyTitle: form.propertyTitle || "Объект по заданным параметрам",
-    propertyPrice: form.propertyPrice,
-    downPayment: form.downPayment,
+    propertyPrice: Number(form.propertyPrice),
+    downPayment: Number(form.downPayment),
     loanAmount: loanAmount.value,
-    termYears: form.termYears,
-    interestRate: form.interestRate,
+    termYears: Number(form.termYears),
+    interestRate: Number(form.interestRate),
     monthlyPayment: monthlyPayment.value
-  };
+  });
+
+  if (redirectAfterSubmit.value) {
+    router.push({ name: "home", query: { submitted: "1" } });
+  }
 };
 </script>
 
 <template>
   <div class="mortgage-box">
-    <div v-if="selectedProperty" class="mortgage-box__banner">
+    <div v-if="selectedMortgageProperty" class="mortgage-box__banner">
       Выбран объект из каталога:
-      <strong>{{ selectedProperty.title }}</strong>
-      ({{ selectedProperty.address }} — {{ selectedProperty.price.toLocaleString("ru-RU") }} ₽)
+      <strong>{{ selectedMortgageProperty.title }}</strong>
+      ({{ selectedMortgageProperty.address }} — {{ selectedMortgageProperty.price.toLocaleString("ru-RU") }} ₽)
     </div>
 
-    <div class="mortgage-box__layout">
+    <div class="mortgage-box__grid">
       <form class="mortgage-form" novalidate @submit.prevent="onSubmit">
         <div class="mortgage-form__row">
           <div class="mortgage-form__field">
-            <label class="mortgage-form__label" for="client-name">Ваше имя *</label>
+            <label class="mortgage-form__label" for="client-name">Ваше имя</label>
             <input
               id="client-name"
-              v-model.trim="form.clientName"
+              v-model="form.clientName"
               type="text"
               class="mortgage-form__input"
-              placeholder="Иван Петров"
+              placeholder="Иван Иванов"
             />
-            <span v-if="errors.clientName" class="mortgage-form__error">
-              {{ errors.clientName }}
-            </span>
+            <span v-if="errors.clientName" class="mortgage-form__error">{{ errors.clientName }}</span>
           </div>
 
           <div class="mortgage-form__field">
-            <label class="mortgage-form__label" for="client-phone">Телефон *</label>
+            <label class="mortgage-form__label" for="client-phone">Телефон</label>
             <input
               id="client-phone"
-              v-model.trim="form.phone"
+              v-model="form.phone"
               type="tel"
               class="mortgage-form__input"
               placeholder="+7 (999) 123-45-67"
             />
-            <span v-if="errors.phone" class="mortgage-form__error">
-              {{ errors.phone }}
-            </span>
+            <span v-if="errors.phone" class="mortgage-form__error">{{ errors.phone }}</span>
           </div>
         </div>
 
         <div class="mortgage-form__field">
-          <label class="mortgage-form__label" for="selected-object">Выбранный объект недвижимости</label>
+          <label class="mortgage-form__label" for="property-title">Объект недвижимости</label>
           <input
-            id="selected-object"
-            v-model.trim="form.propertyTitle"
+            id="property-title"
+            v-model="form.propertyTitle"
             type="text"
             class="mortgage-form__input"
-            placeholder="Выберите объект в каталоге кнопкой «В ипотеку» или введите название"
+            placeholder="Например, Квартира «Солнечная»"
           />
         </div>
 
         <div class="mortgage-form__row">
           <div class="mortgage-form__field">
-            <label class="mortgage-form__label" for="property-price">Стоимость недвижимости (₽) *</label>
+            <label class="mortgage-form__label" for="property-price">Стоимость объекта (₽)</label>
             <input
               id="property-price"
               v-model.number="form.propertyPrice"
               type="number"
-              min="500000"
-              step="100000"
               class="mortgage-form__input"
+              step="50000"
             />
-            <span v-if="errors.propertyPrice" class="mortgage-form__error">
-              {{ errors.propertyPrice }}
-            </span>
+            <span v-if="errors.propertyPrice" class="mortgage-form__error">{{ errors.propertyPrice }}</span>
           </div>
 
           <div class="mortgage-form__field">
-            <label class="mortgage-form__label" for="down-payment">Первоначальный взнос (₽) *</label>
+            <label class="mortgage-form__label" for="down-payment">Первоначальный взнос (₽)</label>
             <input
               id="down-payment"
               v-model.number="form.downPayment"
               type="number"
-              min="0"
-              step="50000"
               class="mortgage-form__input"
+              step="50000"
             />
-            <span v-if="errors.downPayment" class="mortgage-form__error">
-              {{ errors.downPayment }}
-            </span>
+            <span v-if="errors.downPayment" class="mortgage-form__error">{{ errors.downPayment }}</span>
           </div>
         </div>
 
         <div class="mortgage-form__row">
           <div class="mortgage-form__field">
-            <label class="mortgage-form__label" for="term-years">Срок кредита (лет) *</label>
+            <label class="mortgage-form__label" for="term-years">Срок кредита (лет)</label>
             <input
               id="term-years"
               v-model.number="form.termYears"
               type="number"
+              class="mortgage-form__input"
               min="1"
               max="30"
-              class="mortgage-form__input"
             />
-            <span v-if="errors.termYears" class="mortgage-form__error">
-              {{ errors.termYears }}
-            </span>
+            <span v-if="errors.termYears" class="mortgage-form__error">{{ errors.termYears }}</span>
           </div>
 
           <div class="mortgage-form__field">
-            <label class="mortgage-form__label" for="interest-rate">Ставка (% годовых) *</label>
+            <label class="mortgage-form__label" for="interest-rate">Ставка (% годовых)</label>
             <input
               id="interest-rate"
               v-model.number="form.interestRate"
               type="number"
-              min="0.1"
-              max="40"
-              step="0.1"
               class="mortgage-form__input"
+              step="0.1"
             />
-            <span v-if="errors.interestRate" class="mortgage-form__error">
-              {{ errors.interestRate }}
-            </span>
+            <span v-if="errors.interestRate" class="mortgage-form__error">{{ errors.interestRate }}</span>
           </div>
         </div>
+
+        <label class="mortgage-form__checkbox">
+          <input v-model="redirectAfterSubmit" type="checkbox" />
+          <span>Перейти на главную страницу после отправки заявки</span>
+        </label>
 
         <button type="submit" class="mortgage-form__submit">
           Отправить заявку на ипотеку
@@ -262,14 +249,7 @@ const onSubmit = () => {
       </form>
 
       <aside class="mortgage-summary" aria-label="Предварительный расчёт ипотеки">
-        <h3 class="mortgage-summary__title">Расчёт параметров кредита</h3>
-
-        <div class="mortgage-summary__item">
-          <span class="mortgage-summary__label">Ежемесячный платёж</span>
-          <strong class="mortgage-summary__payment">
-            {{ monthlyPayment.toLocaleString("ru-RU") }} ₽ / мес.
-          </strong>
-        </div>
+        <h3 class="mortgage-summary__title">Расчёт платежа</h3>
 
         <div class="mortgage-summary__item">
           <span class="mortgage-summary__label">Сумма кредита</span>
@@ -277,19 +257,21 @@ const onSubmit = () => {
         </div>
 
         <div class="mortgage-summary__item">
+          <span class="mortgage-summary__label">Ежемесячный платёж</span>
+          <strong class="mortgage-summary__payment">{{ monthlyPayment.toLocaleString("ru-RU") }} ₽/мес</strong>
+        </div>
+
+        <div class="mortgage-summary__item">
           <span class="mortgage-summary__label">Переплата за весь срок</span>
           <strong>{{ totalOverpayment.toLocaleString("ru-RU") }} ₽</strong>
         </div>
 
-        <div v-if="submittedData" class="mortgage-summary__success">
-          <p class="mortgage-summary__success-title">✓ Заявка успешно сформирована</p>
-          <p>
-            Клиент: <strong>{{ submittedData.clientName }}</strong> ({{ submittedData.phone }})
+        <div v-if="submittedApplications.length > 0" class="mortgage-summary__history">
+          <p class="mortgage-summary__history-title">
+            Отправлено заявок: {{ submittedApplications.length }}
           </p>
-          <p>Объект: {{ submittedData.propertyTitle }}</p>
-          <p>
-            Платёж: <strong>{{ submittedData.monthlyPayment.toLocaleString("ru-RU") }} ₽/мес.</strong>
-            на {{ submittedData.termYears }} лет под {{ submittedData.interestRate }}%.
+          <p class="mortgage-summary__history-last">
+            Последняя: {{ submittedApplications[0].propertyTitle }} — {{ submittedApplications[0].monthlyPayment.toLocaleString("ru-RU") }} ₽/мес
           </p>
         </div>
       </aside>
@@ -309,25 +291,21 @@ const onSubmit = () => {
   display: grid;
   gap: $space-md;
 
-  @media (min-width: $bp-tablet) {
-    padding: $space-lg;
-  }
-
   &__banner {
-    padding: $space-sm $space-md;
     background-color: #eff6ff;
     border: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    padding: $space-sm $space-md;
     border-radius: $radius-sm;
-    color: $color-primary-dark;
     font-size: 0.95rem;
   }
 
-  &__layout {
+  &__grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: $space-lg;
 
-    @media (min-width: $bp-desktop) {
+    @media (min-width: $bp-tablet) {
       grid-template-columns: 1.5fr 1fr;
       align-items: start;
     }
@@ -376,6 +354,15 @@ const onSubmit = () => {
       border-color: $color-primary;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
+  }
+
+  &__checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-xs;
+    font-size: 0.9rem;
+    color: $color-text-muted;
+    cursor: pointer;
   }
 
   &__error {
@@ -435,24 +422,21 @@ const onSubmit = () => {
     color: $color-primary;
   }
 
-  &__success {
+  &__history {
     background-color: #dcfce7;
     border: 1px solid #86efac;
     border-radius: $radius-sm;
-    padding: $space-md;
+    padding: $space-sm $space-md;
     color: #14532d;
-    font-size: 0.9rem;
-    display: grid;
-    gap: $space-xs;
+    font-size: 0.88rem;
 
     p {
       margin: 0;
     }
   }
 
-  &__success-title {
+  &__history-title {
     font-weight: 700;
-    font-size: 0.98rem;
   }
 }
 </style>
